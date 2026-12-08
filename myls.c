@@ -1,3 +1,12 @@
+/**************************************************************
+* myls.c
+* Funktion: Simuliert den ls-Command
+* Autor: Eileen Heptner, Mike Wagener
+* Historie:
+* 2026/12/06: implementierung von den Optionen -a,-l,-g,-o
+*************************************************************/
+
+
 #include <stdio.h>
 #include <dirent.h>
 #include <stdlib.h>
@@ -92,9 +101,24 @@ int main(int argc, char *argv[]) {
             }
             strftime(zeit, sizeof(zeit), "%b %d %H:%M", localtime(&st.st_mtime));
 
+
             if (S_ISDIR(st.st_mode)) {
                 printf("d");
-            } else {
+            }else if (S_ISLNK(st.st_mode)) {
+                printf("l");
+            }
+            else if (S_ISCHR(st.st_mode)) {
+                printf("c");
+            }else if (S_ISBLK(st.st_mode)) {
+                printf("b");
+            }
+            else if (S_ISFIFO(st.st_mode)) {
+                printf("f");
+            }
+            else if (S_ISSOCK(st.st_mode)) {
+                printf("s");
+            }
+            else {
                 printf("-");
             }
 
@@ -113,6 +137,7 @@ int main(int argc, char *argv[]) {
                 printf("%s ", getgrgid(st.st_gid)->gr_name);
             }
             printf("%lld %s ", (long long) st.st_size, zeit);
+
         }
 
         printf("%s\n", pDirent->d_name);
